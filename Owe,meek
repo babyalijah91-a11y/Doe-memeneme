@@ -1,0 +1,36 @@
+-- References
+local player = game.Players.LocalPlayer
+local gui = script.Parent
+local box = gui:WaitForChild("SpeedBox")
+local button = gui:WaitForChild("SetSpeedButton")
+
+-- Function to set speed
+local function setWalkSpeed(speed)
+    local char = player.Character
+    if char then
+        local humanoid = char:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = speed
+        end
+    end
+end
+
+-- Listen for button click
+button.MouseButton1Click:Connect(function()
+    local speed = tonumber(box.Text)
+    if speed and speed >= 20 and speed <= 100 then
+        setWalkSpeed(speed)
+    else
+        box.Text = "20 - 100 only"
+    end
+end)
+
+-- Ensure speed works on respawn
+player.CharacterAdded:Connect(function(char)
+    -- Optional: keep last typed speed
+    local speed = tonumber(box.Text)
+    if speed and speed >= 20 and speed <= 100 then
+        local humanoid = char:WaitForChild("Humanoid")
+        humanoid.WalkSpeed = speed
+    end
+end)
